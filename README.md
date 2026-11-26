@@ -443,6 +443,10 @@ A: Worker Secret 在 Dashboard 看不到原文，无法找回。直接 `npm run 
 
 ## 同步更新
 
+### 仅构建 Worker（不部署）
+
+`ci/worker-build` 分支更新时，GitHub Actions 的 **Build Worker (no deploy)** 使用 Sub-Store 上游的 `.node-version` 及固定源码提交，先跑两套测试，再打包 `worker.js`、`quickjs.wasm` 和版本、提交、SHA-256 校验清单。构建无需 Cloudflare 凭据，下载产物也不会改变任何 Worker、域名或 KV 数据。
+
 <details>
 <summary><b>更新 sub-store-workers（本项目）</b></summary>
 
